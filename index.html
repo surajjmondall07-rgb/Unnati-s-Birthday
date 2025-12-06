@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday — Unnati</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1: #fff0f6;
+    --bg2: #fff6e8;
+    --accent: #ff6b81;
+    --muted: #6b6b6b;
+    --card: rgba(255,255,255,0.75);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:#222;
+  }
+
+  .page {
+    width:100%;
+    max-width:900px;
+    padding:28px;
+    text-align:center;
+  }
+
+  header{
+    margin-bottom:18px;
+  }
+  h1{
+    margin:0;
+    font-size:3rem;
+    letter-spacing:1px;
+    color: #333;
+    text-shadow: 0 4px 10px rgba(255,107,129,0.08);
+  }
+  .date {
+    margin-top:8px;
+    color:var(--muted);
+    font-weight:500;
+    letter-spacing:0.4px;
+  }
+
+  .card {
+    margin-top:20px;
+    background:var(--card);
+    padding:28px;
+    border-radius:20px;
+    box-shadow: 0 10px 30px rgba(20,20,30,0.06);
+  }
+
+  /* portrait */
+  .portrait-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-direction:column;
+  }
+  .portrait {
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    overflow:hidden;
+    display:inline-block;
+    border:8px solid rgba(255,255,255,0.9);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    background:linear-gradient(180deg, #fff, #f7f7f7);
+  }
+  .portrait img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .caption{
+    margin-top:10px;
+    font-weight:600;
+    color:#444;
+    font-size:1.05rem;
+  }
+
+  .cta-row{
+    margin-top:20px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    background:var(--accent);
+    color:white;
+    padding:12px 20px;
+    border-radius:999px;
+    border:none;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow: 0 6px 18px rgba(255,107,129,0.18);
+    transition: transform .12s ease, box-shadow .12s;
+  }
+  .btn:active{ transform: translateY(1px) }
+  .btn.secondary{
+    background:transparent;
+    color:var(--accent);
+    border:2px solid rgba(255,107,129,0.14);
+  }
+
+  /* letter modal */
+  .modal {
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(10,10,12,0.45);
+    z-index:999;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .18s ease;
+  }
+  .modal.show { opacity:1; pointer-events:auto; }
+
+  .modal-card {
+    width:95%;
+    max-width:800px;
+    background: linear-gradient(180deg,#fff,#fffefc);
+    border-radius:14px;
+    padding:26px;
+    box-shadow: 0 40px 80px rgba(10,10,20,0.35);
+    transform: translateY(20px);
+    transition: transform .18s;
+  }
+  .modal.show .modal-card { transform:none; }
+
+  .modal-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .modal-header h2{ margin:0; font-size:1.4rem; color:#222; }
+  .close {
+    background:transparent;
+    border:2px solid rgba(0,0,0,0.06);
+    padding:6px 10px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    color:#444;
+  }
+
+  .letter {
+    text-align:left;
+    color:#222;
+    line-height:1.6;
+    font-size:1rem;
+    background: linear-gradient(180deg, rgba(255,240,246,0.6), rgba(255,247,235,0.6));
+    padding:18px;
+    border-radius:10px;
+    border:1px solid rgba(0,0,0,0.03);
+  }
+  .letter p{ margin:0 0 12px 0; }
+
+  footer { margin-top:18px; color:var(--muted); font-size:0.9rem;}
+
+  /* responsive */
+  @media (max-width:520px){
+    h1{ font-size:2.1rem; }
+    .portrait{ width:160px; height:160px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <h1>Happy Birthday ❤️</h1>
+    <div class="date">18th December</div>
+  </header>
+
+  <div class="card">
+    <div class="portrait-wrap">
+      <div class="portrait" id="portrait">
+        <!-- If your uploaded file name is different, change the src to match -->
+        <img src="unnati.png" alt="Unnati photo" id="profileImg" onerror="this.style.display='none'">
+      </div>
+
+      <div class="caption">Dear Unnati</div>
+
+      <div class="cta-row">
+        <button class="btn" id="openLetterBtn">Click Here</button>
+        <button class="btn secondary" id="downloadBtn" title="Download image">Download Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Made with ♥ for Unnati</footer>
+</div>
+
+<!-- modal letter -->
+<div class="modal" id="modal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 id="modalTitle">A little letter for you</h2>
+      <button class="close" id="closeModal">Close ✕</button>
+    </div>
+
+    <div class="letter" id="letterContent">
+      <p>Hi Unnati,</p>
+      <p>Wishing you the most beautiful birthday. I hope your day is full of laughter, warmth, and everything you love. You're amazing — keep shining, keep smiling. Today is all about you!</p>
+      <p>Lots of love,<br><strong>Your special someone</strong></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const openBtn = document.getElementById('openLetterBtn');
+  const closeBtn = document.getElementById('closeModal');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  openBtn.addEventListener('click', () => {
+    modal.classList.add('show');
+    // optional: focus inside modal
+    document.getElementById('modalTitle').focus();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('show');
+  });
+
+  // close if click outside card
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('show');
+  });
+
+  // download the image when the user clicks download
+  downloadBtn.addEventListener('click', () => {
+    const img = document.getElementById('profileImg');
+    if (!img || !img.src) {
+      alert('Image not found. Make sure you uploaded unnati.png next to index.html.');
+      return;
+    }
+    // create link to download
+    const link = document.createElement('a');
+    link.href = img.src;
+    link.download = 'unnati.png';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+</script>
+
+</body>
+</html>
